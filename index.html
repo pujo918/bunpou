@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunpou Master Quiz — Latihan JLPT & UAS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Glowing Blobs -->
+  <div class="glow-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- ===== HEADER / NAVBAR ===== -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">🏮</span>
+        <div class="logo-text">
+          <h1>BUNPOU MASTER</h1>
+          <p>Interactive JLPT Quiz</p>
+        </div>
+      </div>
+      
+      <div class="header-controls">
+        <!-- Furigana Toggle -->
+        <button id="toggle-furigana" class="control-btn" title="Toggle Furigana (Hiragana)">
+          <span class="btn-icon">あ</span>
+          <span class="btn-text">Furigana: ON</span>
+        </button>
+        
+        <!-- Theme Toggle -->
+        <button id="toggle-theme" class="control-btn" title="Ganti Tema">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="app-main">
+      
+      <!-- SCREEN 1: DASHBOARD -->
+      <section id="screen-dashboard" class="screen active">
+        <div class="dashboard-hero">
+          <h2>UAS Bunpou Master Quiz</h2>
+          <p>Latih kemampuan tata bahasa Jepang N3/N2 Anda secara interaktif dengan koreksi instan dan pembahasan lengkap.</p>
+          
+          <div class="quick-stats">
+            <div class="stat-card">
+              <span class="stat-num" id="total-questions-badge">70</span>
+              <span class="stat-label">Total Soal</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">25+</span>
+              <span class="stat-label">Pola Bunpou</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Pembahasan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Setup Panel -->
+          <div class="card setup-card">
+            <h3>⚙️ Pengaturan Latihan</h3>
+            
+            <div class="form-group">
+              <label>Jumlah Soal:</label>
+              <div class="count-selector">
+                <button class="count-btn active" data-count="10">10</button>
+                <button class="count-btn" data-count="20">20</button>
+                <button class="count-btn" data-count="all">Semua (70)</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Mode Latihan:</label>
+              <div class="mode-selector">
+                <label class="radio-card active">
+                  <input type="radio" name="quiz-mode" value="ordered" checked>
+                  <div class="radio-content">
+                    <span class="radio-title">Berurutan</span>
+                    <span class="radio-desc">Sesuai urutan Bab Bunpou</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="quiz-mode" value="random">
+                  <div class="radio-content">
+                    <span class="radio-title">Acak (Random)</span>
+                    <span class="radio-desc">Mengacak urutan soal</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button id="start-quiz-btn" class="primary-btn pulse">
+              🚀 Mulai Latihan Sekarang
+            </button>
+          </div>
+
+          <!-- Bab Filter Panel -->
+          <div class="card bab-card">
+            <div class="card-header-flex">
+              <h3>📚 Filter berdasarkan Bab</h3>
+              <button id="select-all-bab" class="text-link">Pilih Semua</button>
+            </div>
+            <p class="section-desc">Pilih satu atau beberapa bab untuk melatih topik tertentu.</p>
+            <div id="bab-list-container" class="bab-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: QUIZ PANEL -->
+      <section id="screen-quiz" class="screen">
+        <div class="quiz-progress-bar">
+          <div class="progress-info">
+            <span id="question-index">Soal 1 dari 10</span>
+            <span id="quiz-timer">00:00</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <div class="quiz-layout">
+          <!-- Left: Question & Choices -->
+          <div class="quiz-main-card card">
+            <div class="question-header">
+              <span id="question-bab-badge" class="bab-badge">BAB 1 — 〜つつある</span>
+              <span id="question-no" class="question-no">Soal 1</span>
+            </div>
+            
+            <div class="question-body">
+              <!-- Kanji Sentence -->
+              <div id="question-text" class="question-jp-text">
+                長い間不景気だったが、最近は景気が少しずつよくなり（　　）。
+              </div>
+              <!-- Furigana Sentence -->
+              <div id="question-furigana" class="question-furigana-text">
+                ながいあいだふけいきだったが、さいきんはけいきがすこしずつよくなり（　　）。
+              </div>
+              <!-- Translation -->
+              <div id="question-translation" class="question-translation-text">
+                Sudah lama resesi, tapi akhir-akhir ini ekonomi berangsur-angsur membaik.
+              </div>
+            </div>
+
+            <div class="choices-container">
+              <label>Pilih Jawaban yang Benar:</label>
+              <div id="quiz-choices" class="quiz-choices-grid">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <div class="quiz-action-bar">
+              <button id="submit-answer-btn" class="action-btn primary-btn disabled" disabled>
+                Periksa Jawaban
+              </button>
+              <button id="next-question-btn" class="action-btn secondary-btn hidden">
+                Soal Berikutnya ➔
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Explanation (revealed after submission) -->
+          <div id="explanation-sidebar" class="card explanation-card hidden">
+            <div class="explanation-header">
+              <span class="exp-icon">💡</span>
+              <h3>Pembahasan Lengkap</h3>
+            </div>
+            <div class="explanation-body">
+              <div id="explanation-verdict" class="verdict-banner">
+                <!-- Correct / Incorrect banner -->
+              </div>
+              <div id="explanation-content" class="explanation-html">
+                <!-- Pembahasan content -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: RESULTS PANEL -->
+      <section id="screen-result" class="screen">
+        <div class="result-card card">
+          <div class="result-header">
+            <h2>🎉 Latihan Selesai!</h2>
+            <p>Berikut ringkasan hasil latihan Anda.</p>
+          </div>
+
+          <div class="result-summary-grid">
+            <!-- Score Ring -->
+            <div class="score-ring-container">
+              <div class="score-ring">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                  <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path id="score-circle" class="circle-fill" stroke-dasharray="80, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="score-text">
+                  <span id="score-percentage" class="score-pct">80%</span>
+                  <span id="score-fraction" class="score-frac">8 / 10 Benar</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="result-stats">
+              <div class="res-stat-item">
+                <span class="res-stat-label">Waktu Pengerjaan</span>
+                <span id="res-time-spent" class="res-stat-val">02:45</span>
+              </div>
+              <div class="res-stat-item">
+                <span class="res-stat-label">Akurasi Rata-rata</span>
+                <span id="res-accuracy" class="res-stat-val">80%</span>
+              </div>
+              <div class="res-stat-item">
+                <span class="res-stat-label">Kecepatan per Soal</span>
+                <span id="res-speed" class="res-stat-val">16s / soal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="retry-failed-btn" class="action-btn alert-btn hidden">
+              🔁 Ulangi Soal Salah
+            </button>
+            <button id="restart-quiz-btn" class="action-btn primary-btn">
+              🏠 Kembali ke Menu Utama
+            </button>
+          </div>
+        </div>
+
+        <!-- Detail Koreksi -->
+        <div class="card detail-correction-card">
+          <h3>📊 Detail Koreksi Per Soal</h3>
+          <div id="correction-list" class="correction-list">
+            <!-- Dynamically populated list of all completed questions with collapse explanations -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Bunpou Master. Premium Learning Companion.</p>
+    </footer>
+  </div>
+
+  <!-- Include extracted database and app JS -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
